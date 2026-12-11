@@ -21,6 +21,5 @@ Filters for team, position and player run across the report.
 | `Dashboard/Screenshot/` | Page screenshots: `Home_page.png`, `Overview.png`, `Teams_and_Match_Analysis.png`, `Player_Performance.png` |
 | `Dashboard/Logo/Logo.jpg` | Logo used in the report |
 | `Python/Python_script.ipynb` | The Python notebook: data checks and the load into SQL Server |
-| `Python/Untitled.ipynb` | The same notebook with its cells split differently, kept for reference |
 | `SQL/Select.sql` | The select query used in the project |
 | `SQL/View.sql` | The reporting view built on the loaded table |
