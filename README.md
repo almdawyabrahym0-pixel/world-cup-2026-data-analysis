@@ -1,27 +1,26 @@
-# world-cup-2026-data-analysis
-This FIFA World Cup 2026 Data Analysis project provides comprehensive insights into tournament statistics, team performances, and player metrics. Built in Power BI, the dashboard covers goal analysis, defensive activity, disciplinary records, and player value
+# FIFA World Cup 2026 Data Analysis
 
-# FIFA World Cup 2026 Data Analysis Project
+A Power BI report on the 2026 FIFA World Cup: tournament statistics, team performance and player metrics.
 
-## Overview
-This project provides an in-depth data analysis of the FIFA World Cup 2026. The dashboard delivers comprehensive insights into tournament statistics, team performances, and individual player metrics to help stakeholders understand the dynamics of the tournament.
+## What the report covers
 
-## Dashboard Structure
-The Power BI report is organized into four main sections:
+Four pages:
 
-1. **Home Page**: Acts as the project hub, summarizing the focus areas including host nations, match schedules, venues, and key historical statistics and insights.
-2. **Overview**: Provides a high-level view of tournament metrics such as total goals (3,024), total matches (55k), player counts, and average ratings. It includes breakdowns of top scorers, best national teams, goals by position, and assists.
-3. **Teams & Match Analysis**: Focuses on team-level performance, including offensive contributions, defensive activities (tackles, clearances, interceptions), disciplinary records (yellow/red cards), and offensive force metrics based on xG (Expected Goals) and xA (Expected Assists).
-4. **Player Performance**: Delivers granular analysis of individual players, showcasing top scorers, top assists, xG vs. actual goals comparison, and a correlation analysis between marketing value and tournament evaluation.
+1. **Home page**: host nations, match schedule, venues and key historical statistics.
+2. **Overview**: headline tournament metrics (total goals, matches, players, average rating), top scorers, best national teams, goals by position and assists.
+3. **Teams & Match Analysis**: team-level performance, offensive contribution, defensive activity (tackles, clearances, interceptions), disciplinary records, and offensive force measured with xG and xA.
+4. **Player Performance**: top scorers and assists, xG against actual goals, and how marketing value relates to tournament performance.
 
-## Key Features
-*   **Interactive Filters**: Users can filter data by Team, Position, and Player Name to customize the analysis.
-*   **Visualizations**: Utilizes bar charts, doughnut charts, scatter plots, and key performance indicators (KPIs) to present complex data clearly.
-*   **Comprehensive Metrics**: Tracks critical KPIs like total goals, passes, defensive actions, pass accuracy, and marketing value.
+Filters for team, position and player run across the report.
 
-## Tools & Technologies
-*   **Power BI**: Used for data modeling, visualization, and dashboard creation.
-*   **Data Analysis**: Performed using professional business intelligence techniques to derive actionable insights from tournament data.
+## Repository contents
 
-## Project Goal
-The primary objective of this project is to analyze the 2026 FIFA World Cup data to uncover trends and patterns that define team and player success on the global stage.
+| Path | What it is |
+| --- | --- |
+| `Dashboard/Dashboard.pbix` | The Power BI report |
+| `Dashboard/Screenshot/` | Page screenshots: `Home_page.png`, `Overview.png`, `Teams_and_Match_Analysis.png`, `Player_Performance.png` |
+| `Dashboard/Logo/Logo.jpg` | Logo used in the report |
+| `Python/Python_script.ipynb` | The Python notebook: data checks and the load into SQL Server |
+| `Python/Untitled.ipynb` | The same notebook with its cells split differently, kept for reference |
+| `SQL/Select.sql` | The select query used in the project |
+| `SQL/View.sql` | The reporting view built on the loaded table |
