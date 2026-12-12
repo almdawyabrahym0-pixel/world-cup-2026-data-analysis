@@ -13,6 +13,26 @@ Four pages:
 
 Filters for team, position and player run across the report.
 
+## Dashboard preview
+
+Clean captures of each report page, cropped to the report canvas.
+
+**Home page** — host nations, match schedule and venues, with the historical context the report opens on.
+
+![Home page](Dashboard/Preview/Home_page.png)
+
+**Overview** — tournament totals, top scorers, best national teams, goals by position and assists.
+
+![Overview](Dashboard/Preview/Overview.png)
+
+**Teams & Match Analysis** — offensive contribution, defensive activity, discipline and offensive force by team.
+
+![Teams & Match Analysis](Dashboard/Preview/Teams_and_Match_Analysis.png)
+
+**Player Performance** — top scorers and assists, xG against actual goals, and marketing value against tournament performance.
+
+![Player Performance](Dashboard/Preview/Player_Performance.png)
+
 ## Repository contents
 
 | Path | What it is |
