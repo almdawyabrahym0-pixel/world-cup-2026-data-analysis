@@ -23,6 +23,30 @@
   .src{font-size:14px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);
     padding-bottom:2px;white-space:nowrap}
   .src:hover{border-color:var(--accent)}
+  /* ---- brand header card -------------------------------------------------
+     Reusable: change the three custom properties on .brandhead (--brand,
+     --brand-soft, --brand-line), swap the SVG path and its viewBox, and the
+     same card works for any project. Nothing else depends on the brand. */
+  .brandhead{display:flex;flex-wrap:wrap;gap:16px 18px;align-items:flex-start;
+    padding:20px 22px;border-radius:16px;
+    background:linear-gradient(135deg,var(--brand-soft) 0%,rgba(18,24,40,.94) 62%);
+    border:1px solid var(--brand-line)}
+  .brandmark{flex:none;display:flex;align-items:center;justify-content:center;
+    width:54px;height:54px;border-radius:14px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.38)}
+  .brandmark svg{fill:var(--brand);width:29px;height:29px}
+  .brandmark.wide{width:auto;padding:0 13px}
+  .brandmark.wide svg{width:auto;height:17px}
+  .brandcopy{flex:1 1 420px;min-width:0}
+  .brandhead h1{margin:0}
+  .brandhead .sub{margin:6px 0 0}
+  .brandhead .src{margin-left:auto;align-self:flex-start}
+  @media (max-width:560px){
+    .brandhead{padding:16px}
+    .brandmark{width:46px;height:46px;border-radius:12px}
+    .brandmark svg{width:25px;height:25px}
+    .brandmark.wide svg{height:15px}
+    .brandhead .src{margin-left:0}
+  }
   .filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;
     margin:22px 0 16px;padding:13px 16px;background:var(--card);
     border:1px solid var(--line);border-radius:14px}
@@ -78,13 +102,17 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="hrow">
-      <div>
+    <!-- brand header card: title, intro and the project mark -->
+    <section class="brandhead" style="--brand:#326295;--brand-soft:rgba(50,98,149,.26);--brand-line:rgba(50,98,149,.60)">
+      <span class="brandmark wide" aria-hidden="true">
+        <svg viewBox="0 8.064 24 7.872" role="img"><path d="M0 8.064v7.872h2.486v-2.843h1.728l.671-1.72H2.486V9.775h2.92l.637-1.711zm6.804 0L6.8 15.936h2.457V8.064zm4.15 0v7.872h2.484v-2.843h1.726l.677-1.72h-2.403V9.775h2.922L17 8.064zm7.658 0l-2.83 7.872h2.375l.306-1.058h2.769l.32 1.058H24l-2.837-7.872zm1.235 2.023l.981 3.277h-1.927z"/></svg>
+      </span>
+      <div class="brandcopy">
         <h1>FIFA World Cup 2026</h1>
         <p class="sub">Player and team performance across the 2026 tournament: 1,050 matches, 48 teams and 1,248 players, from 11 June to 31 July. Pick a team or a position and every card below follows.</p>
       </div>
       <a class="src" href="https://github.com/almdawyabrahym0-pixel/world-cup-2026-data-analysis">Repository &rarr;</a>
-    </div>
+    </section>
     <div class="filters" id="filters">
       <div class="fgroup">
         <span class="flabel">Team</span>
