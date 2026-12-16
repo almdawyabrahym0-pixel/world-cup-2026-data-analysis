@@ -9,6 +9,8 @@
   :root{
     --bg:#0a0d14; --card:#121828; --line:#1f2839; --text:#e9edf5; --muted:#98a2b6;
     --accent:#e11d48; --bar:#33415c; --bar2:#5c6b85;
+    --brand:#326295; --brand-soft:rgba(50,98,149,.26); --brand-line:rgba(50,98,149,.60);
+    --brand-edge:rgba(50,98,149,.26); --brand-rule:rgba(50,98,149,.60); --brand-edge-hover:rgba(50,98,149,.48);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -23,6 +25,15 @@
   .src{font-size:14px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);
     padding-bottom:2px;white-space:nowrap}
   .src:hover{border-color:var(--accent)}
+  /* ---- brand on the cards ------------------------------------------------
+     The project mark sits in every card header and in every KPI card, drawn
+     from one <symbol> sprite per page, and the brand colour runs as a hairline
+     on the cards. Data marks keep the site accent so the numbers stay legible. */
+  .card,.kpi{border-color:var(--brand-edge);border-top:2px solid var(--brand-rule)}
+  .card:hover,.kpi:hover{border-color:var(--brand-edge-hover)}
+  .mark{width:auto;height:10px;flex:none;fill:var(--brand);opacity:.8}
+  .card h2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .krow{display:flex;align-items:center;justify-content:space-between;gap:8px}
   /* ---- brand header card -------------------------------------------------
      Reusable: change the three custom properties on .brandhead (--brand,
      --brand-soft, --brand-line), swap the SVG path and its viewBox, and the
@@ -100,10 +111,11 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="brandmark" viewBox="0 8.064 24 7.872"><path d="M0 8.064v7.872h2.486v-2.843h1.728l.671-1.72H2.486V9.775h2.92l.637-1.711zm6.804 0L6.8 15.936h2.457V8.064zm4.15 0v7.872h2.484v-2.843h1.726l.677-1.72h-2.403V9.775h2.922L17 8.064zm7.658 0l-2.83 7.872h2.375l.306-1.058h2.769l.32 1.058H24l-2.837-7.872zm1.235 2.023l.981 3.277h-1.927z"/></symbol></svg>
 <div class="wrap">
   <header>
     <!-- brand header card: title, intro and the project mark -->
-    <section class="brandhead" style="--brand:#326295;--brand-soft:rgba(50,98,149,.26);--brand-line:rgba(50,98,149,.60)">
+    <section class="brandhead">
       <span class="brandmark wide" aria-hidden="true">
         <svg viewBox="0 8.064 24 7.872" role="img"><path d="M0 8.064v7.872h2.486v-2.843h1.728l.671-1.72H2.486V9.775h2.92l.637-1.711zm6.804 0L6.8 15.936h2.457V8.064zm4.15 0v7.872h2.484v-2.843h1.726l.677-1.72h-2.403V9.775h2.922L17 8.064zm7.658 0l-2.83 7.872h2.375l.306-1.058h2.769l.32 1.058H24l-2.837-7.872zm1.235 2.023l.981 3.277h-1.927z"/></svg>
       </span>
@@ -129,42 +141,42 @@
 
   <div class="grid">
     <div class="card">
-      <h2>Top scorers</h2>
+      <h2>Top scorers<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n1">Goals per player for the current filters.</p>
       <div class="scroll"><table id="t1"></table></div>
     </div>
     <div class="card">
-      <h2>Goals by position</h2>
+      <h2>Goals by position<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n2">Where the goals come from.</p>
       <div class="chart" id="c2"></div>
     </div>
     <div class="card">
-      <h2>Goals by team</h2>
+      <h2>Goals by team<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n3">The twelve teams scoring most.</p>
       <div class="chart" id="c3"></div>
     </div>
     <div class="card">
-      <h2>Shot conversion by team</h2>
+      <h2>Shot conversion by team<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n4">Goals per shot, for the twelve teams scoring most.</p>
       <div class="chart" id="c4"></div>
     </div>
     <div class="card">
-      <h2>Discipline by team</h2>
+      <h2>Discipline by team<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n5">Yellow and red cards, twelve teams with most cards.</p>
       <div class="chart" id="c5"></div>
     </div>
     <div class="card">
-      <h2>Defensive actions by team</h2>
+      <h2>Defensive actions by team<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n6">Tackles, interceptions and clearances, twelve teams with most.</p>
       <div class="chart" id="c6"></div>
     </div>
     <div class="card span2">
-      <h2>Market value against tournament rating</h2>
+      <h2>Market value against tournament rating<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n7">Each dot is a player: what he is worth against how he played. The line is the fitted trend.</p>
       <div class="chart" id="c7" style="height:340px"></div>
     </div>
     <div class="card span2">
-      <h2>Goals by stage</h2>
+      <h2>Goals by stage<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg></h2>
       <p class="note" id="n8">Whole tournament: the filters above do not apply to this card.</p>
       <div class="chart" id="c8" style="height:280px"></div>
     </div>
@@ -186,6 +198,7 @@
   const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
   const CFG = {responsive:true, displayModeBar:false};
   const state = {team:-1, pos:-1};
+  const MARK = '<svg class="mark" aria-hidden="true"><use href="#brandmark"/></svg>';
   const CHART_IDS = ['c2','c3','c4','c5','c6','c7','c8'];
 
   function nf(x){ return (x==null||isNaN(x)) ? '\u2014' : x.toLocaleString('en-US'); }
@@ -231,7 +244,7 @@
   // ---------- KPIs ----------
   function kpis(list, sum){
     document.getElementById('kpis').innerHTML = list.map(function(k){
-      return '<div class="kpi"><div class="k">'+k[0]+'</div><div class="v">'+k[1]+'</div><div class="s">'+(k[2]||'')+'</div></div>';
+      return '<div class="kpi"><div class="krow"><div class="k">'+k[0]+'</div>'+MARK+'</div><div class="v">'+k[1]+'</div><div class="s">'+(k[2]||'')+'</div></div>';
     }).join('');
   }
 
