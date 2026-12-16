@@ -78,7 +78,9 @@ def main():
         "saves": int(df["saves"].sum()), "clean_sheets": int(df["clean_sheet"].sum()),
     }
 
+    team_matches = df.groupby("team")["match_id"].nunique()
     payload = {"meta": meta, "teams": teams, "positions": positions,
+               "tmatches": [int(team_matches[t]) for t in teams],
                "players": players, "stages": stage_rows}
 
     html = TEMPLATE.read_text().replace("__DATA__", json.dumps(payload, separators=(",", ":")))

@@ -211,12 +211,13 @@
     const R = rows();
     const sum = function(k){ return R.reduce(function(a,p){ return a+p[k]; }, 0); };
     const avg = function(k){ return R.length ? sum(k)/R.length : null; };
-    const matches = D.meta.matches, goals = sum('g'), assists = sum('a');
+    const matches = state.team>=0 ? D.tmatches[state.team] : D.meta.matches;
+    const goals = sum('g'), assists = sum('a');
     const teamCount = new Set(R.map(function(p){ return p.t; })).size;
     const gpm = matches ? goals/matches : null;
 
     kpis([
-      ['Matches', nf(matches), 'in the tournament'],
+      ['Matches', nf(matches), state.team>=0 ? 'for '+D.teams[state.team] : 'in the tournament'],
       ['Teams', nf(teamCount), state.pos>=0 ? 'with players in this position' : 'of 48'],
       ['Players', nf(R.length), state.team>=0||state.pos>=0 ? 'match these filters' : 'in the file'],
       ['Goals', nf(goals), f2(gpm)+' per match'],
